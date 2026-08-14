@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>RAGUtils</AssemblyName>
+    <RootNamespace>RAGUtils</RootNamespace>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="RAGUtils.TestHarness" />
+    <InternalsVisibleTo Include="TestConsole" />
+    <Compile Remove="TestConsole\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="icon.png" LogicalName="RAGUtils.icon.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- OutSystems ODC External Libraries SDK -->
+    <PackageReference Include="OutSystems.ExternalLibraries.SDK" Version="1.5.0" />
+    <!-- PDF text extraction (MIT license, no native dependencies) -->
+    <PackageReference Include="PdfPig" Version="0.1.14" />
+  </ItemGroup>
+
+</Project>
